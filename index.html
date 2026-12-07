@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's Your Tech Role? | Victoria Jenx</title>
+<meta name="description" content="A free 17-question quiz that matches you to the tech role that fits how you think and work, plus a realistic first role to aim for.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* Neutral, clean palette to match the Stan Store: cream, warm white, espresso and camel. */
+:root{color-scheme:light;--bg:#FAF6EF;--band:#F1E8DA;--card:#FFFFFF;--ink:#2A2420;--mute:#7A6E64;--line:#E8DFD3;--accent:#B08A64;--accentD:#8C6A4A;--soft:#F6EEE3;--dark:#2A2420}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 26px;border-radius:999px;border:0;background:var(--dark);color:#FAF6EF;font-weight:500;text-decoration:none;font-size:16px;letter-spacing:.01em}
+.btn:hover{background:#3d342e}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent)}
+.hidden{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* header */
+.top{background:var(--band);padding:clamp(28px,5vw,56px) max(5vw,16px) clamp(90px,12vw,130px)}
+.top .in{max-width:1000px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;align-items:center}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accentD);font-weight:700;margin-bottom:12px}
+.top h1{font-size:clamp(38px,6vw,60px)}
+.top p{font-size:17px;max-width:46ch;color:var(--mute);margin:14px 0 22px}
+.meta{font-size:14px;color:var(--mute);margin-top:14px}
+.fan{position:relative;height:300px}
+.bdg{position:absolute;left:50%;top:50%;width:190px;height:260px;margin:-130px 0 0 -95px;border-radius:16px;background:#fff;color:var(--ink);box-shadow:0 18px 40px rgba(60,40,20,.14);padding:16px;display:flex;flex-direction:column;gap:8px;border:1px solid var(--line)}
+.bdg::before{content:"";width:46px;height:6px;border-radius:6px;background:var(--line);align-self:center}
+.bdg .ph{height:76px;border-radius:12px;background:var(--c)}
+.bdg b{font-family:Fraunces,serif;font-weight:600;font-size:19px;line-height:1.1}
+.bdg small{font-size:13px;color:var(--mute)}
+.bdg .bar{margin-top:auto;height:6px;border-radius:6px;background:var(--soft);overflow:hidden}.bdg .bar i{display:block;height:100%;background:var(--accent)}
+.b1{transform:translateX(-34%) rotate(-9deg);--c:#E6D9C6}.b2{transform:translateX(34%) rotate(8deg);--c:#CDBBA5}.b3{--c:#B08A64;z-index:2}
+body.go .fan,body.go .top p,body.go .meta,body.go #startBtn,body.go .eyebrow{display:none}body.go .top h1{font-size:clamp(28px,4vw,36px)}body.go .top .in{grid-template-columns:1fr}
+@media(max-width:700px){.top .in{grid-template-columns:1fr}.fan{height:250px;order:-1}.bdg{transform-origin:center;scale:.85}}
+
+/* quiz */
+main{max-width:760px;margin:clamp(-110px,-10vw,-70px) auto 0;padding:0 16px 64px;position:relative}
+.card{background:var(--card);border-radius:20px;box-shadow:0 10px 40px rgba(60,40,20,.08);border:1px solid var(--line);padding:clamp(20px,4vw,36px)}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:8px}
+.track{height:6px;background:var(--soft);border-radius:6px;overflow:hidden;margin-bottom:24px}
+.track i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.qt{font-size:clamp(24px,3.4vw,32px);margin-bottom:6px}
+.hint{color:var(--mute);font-size:15px;margin:0 0 18px}
+.opts{display:grid;gap:10px;margin-top:18px}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:transparent;font-size:16px;line-height:1.35;transition:border-color .15s,background .15s}
+.opt:hover{border-color:var(--accent)}
+.opt.on{border-color:var(--accentD);background:var(--soft)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:22px;flex-wrap:wrap}
+.link{background:none;border:0;color:var(--mute);min-height:44px;padding:0 4px;font-size:15px}
+.intro-card h2{font-size:24px;margin-bottom:12px}
+.intro-card ul{margin:0;padding-left:20px;color:var(--mute)}
+.intro-card li{margin:6px 0}
+
+/* result */
+.res{display:grid;gap:18px}
+.badge{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr);gap:24px;align-items:center}
+.idc{border-radius:18px;background:#fff;color:var(--ink);padding:16px;box-shadow:0 12px 30px rgba(60,40,20,.12);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px;aspect-ratio:3/4}
+.idc::before{content:"";width:46px;height:6px;border-radius:6px;background:var(--line);align-self:center}
+.idc .ph{flex:1;border-radius:12px;background:linear-gradient(160deg,#E6D9C6,#B08A64);display:grid;place-items:center;color:#fff;font:600 44px Fraunces,serif}
+.idc b{font:600 20px/1.1 Fraunces,serif}.idc small{color:var(--mute);font-size:13px}
+.kick{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accentD);font-weight:700;margin-bottom:8px}
+.badge h2{font-size:clamp(32px,5vw,46px)}
+.badge .role{font-size:18px;font-weight:700;margin:8px 0}
+.badge p{margin:0;color:var(--mute)}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;margin-top:12px;font-size:15px}
+.mrow .mb{grid-column:1/-1;height:8px;background:var(--soft);border-radius:8px;overflow:hidden}
+.mrow .mb i{display:block;height:100%;background:#CDBBA5;border-radius:8px}
+.mrow:first-child .mb i{background:var(--accentD)}
+.mrow span:nth-child(2){font-weight:700;font-variant-numeric:tabular-nums}
+.sec h3{font-size:22px;margin-bottom:8px}
+.sec p{margin:0 0 8px}
+.door{font:600 24px/1.15 Fraunces,serif;color:var(--accentD);margin:2px 0 8px}
+.gap{border-left:3px solid var(--accent);padding:6px 0 6px 14px;margin:10px 0}
+.gap b{display:block}
+.cta{background:var(--dark);color:#FAF6EF;border-color:var(--dark)}
+.cta h3{color:#FAF6EF;font-size:24px}
+.cta p{color:#E6D9C6}
+.cta .row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.cta .btn{background:#FAF6EF;color:var(--ink)}
+.cta .btn:hover{background:#fff}
+.cta .btn.ghost{background:transparent;color:#FAF6EF;border-color:rgba(250,246,239,.4)}
+.share{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:600px){.badge{grid-template-columns:1fr}.idc{max-width:220px;margin:0 auto;width:100%}}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="in">
+  <div>
+    <div class="eyebrow">Free quiz · by @victoriajenx</div>
+    <h1>What's your tech role?</h1>
+    <p>17 quick questions about what energizes you, where you're coming from and where you want to go. You'll get your best-fit role, your realistic way in, and what's standing in your way.</p>
+    <button class="btn" id="startBtn">Start the quiz</button>
+    <div class="meta">About 4 minutes · No coding background needed · Free</div>
+  </div>
+  <div class="fan" aria-hidden="true">
+    <div class="bdg b1"><div class="ph"></div><b>The Architect</b><small>Program Manager</small><div class="bar"><i style="width:62%"></i></div></div>
+    <div class="bdg b2"><div class="ph"></div><b>The Detective</b><small>Data Analyst</small><div class="bar"><i style="width:48%"></i></div></div>
+    <div class="bdg b3"><div class="ph"></div><b>The Translator</b><small>Customer Success / TAM</small><div class="bar"><i style="width:78%"></i></div></div>
+  </div>
+</div></header>
+
+<main>
+  <section class="card intro-card" id="intro">
+    <h2>How it works</h2>
+    <ul>
+      <li>Pick the answer that sounds most like you, not the one that sounds most impressive. There are no wrong answers.</li>
+      <li>You'll see your persona, your top 3 role matches, and the realistic first role to target.</li>
+      <li>Built by a product manager who broke into tech without a CS degree.</li>
+    </ul>
+  </section>
+
+  <section class="card hidden" id="quiz" aria-live="polite">
+    <div class="prog"><span id="secLbl"></span><span id="numLbl"></span></div>
+    <div class="track"><i id="bar"></i></div>
+    <h2 class="qt" id="qText"></h2>
+    <p class="hint" id="qHint"></p>
+    <div class="opts" id="opts"></div>
+    <div class="nav">
+      <button class="link" id="backBtn">← Back</button>
+      <button class="btn hidden" id="nextBtn">Continue</button>
+    </div>
+  </section>
+
+  <section class="res hidden" id="result"></section>
+</main>
+
+<script>
+{
+// ===== Stan Store links. Swap in individual product links later if you like. =====
+const STORE="https://stan.store/victoriajenx";
+const LINKS={
+  assessment:STORE, // The Tech Fit Assessment, $100
+  roadmap:STORE,    // The Career Pivot Roadmap, $150
+  call:STORE        // Ask Tori: 30-Min Call, $39
+};
+
+const R={
+ PM:{p:"The Visionary",r:"Product Manager",d:"You decide what gets built and why. You turn customer problems and business goals into a plan the whole team rallies behind."},
+ TPM:{p:"The Architect",r:"Technical Program / Project Manager",d:"You make complex things actually ship. Timelines, dependencies, risks and five teams moving in the same direction: that's your playground."},
+ UX:{p:"The Empath",r:"UX Design & Research",d:"You see products through the user's eyes. You figure out how people think, then design experiences that feel obvious."},
+ DA:{p:"The Detective",r:"Data Analyst",d:"You find the story hiding in the numbers. Teams make better decisions because you showed them what's really happening."},
+ CS:{p:"The Translator",r:"Customer Success / TAM / Implementation",d:"You're the bridge between customers and the product. You keep clients happy, explain the technical in plain English and bring real feedback back to the team."},
+ SE:{p:"The Persuader",r:"Sales Engineer / Solutions Consultant",d:"You pair technical know-how with people skills. You show customers how the product solves their problem and help close the deal."},
+ MKT:{p:"The Storyteller",r:"Product & Growth Marketing",d:"You know why people buy. You shape how a product is positioned, launched and grown."},
+ OPS:{p:"The Optimizer",r:"BizOps / RevOps / Operations",d:"You make the business run better. Messy processes, tools and handoffs turn into systems that scale."},
+ EN:{p:"The Teacher",r:"Enablement, Training & Technical Writing",d:"You make complicated things easy to learn. You train teams and customers and write the guides everyone relies on."},
+ GRC:{p:"The Guardian",r:"Risk, Compliance & Trust (GRC)",d:"You protect the company and its customers. Regulations, security and risk are where you shine, especially in fintech and health tech."},
+ ENG:{p:"The Builder",r:"Software Engineer",d:"You build the product itself. You like solving puzzles in code and seeing something you made actually work."}
+};
+const KEYS=Object.keys(R);
+
+// Entry door options per fit role: [code, label]. Code === the fit role means "go direct".
+const DOORS={
+ PM:[["CS","Customer Success or TAM"],["OPS","Product Ops or BizOps"],["DA","Business Analyst"]],
+ TPM:[["OPS","Project Coordinator"],["CS","Implementation Manager"],["EN","Scrum and process training"]],
+ UX:[["MKT","Design for marketing"],["CS","Customer research via Customer Success"],["EN","Content design"]],
+ DA:[["OPS","Reporting / Operations Analyst"],["GRC","Risk Analyst"]],
+ CS:[["CS","Go direct: Support to Customer Success Manager"],["SE","Sales Engineering"]],
+ SE:[["CS","Customer Success or TAM"],["MKT","Product Marketing"]],
+ MKT:[["MKT","Go direct"],["EN","Enablement / content"],["CS","Customer Success"]],
+ OPS:[["OPS","Go direct"],["CS","Customer Success"],["DA","Data / reporting analyst"]],
+ EN:[["EN","Go direct"],["CS","Customer Success"],["MKT","Marketing content"]],
+ GRC:[["GRC","Go direct"],["OPS","Operations"],["DA","Data / risk analyst"]],
+ ENG:[["DA","Data Analyst"],["CS","Support Engineer"],["QA","QA Tester"]]
+};
+// Salary tier where the role's entry pay typically sits (0 <$60K, 1 $60-90K, 2 $90-120K, 3 $120K+). Edit to your checked ranges.
+const ENTRY_TIER={PM:2,TPM:2,UX:1,DA:1,CS:1,SE:2,MKT:1,OPS:1,EN:1,GRC:1,ENG:2};
+const TOOL={PM:"Jira",TPM:"Asana or Jira",UX:"Figma",DA:"SQL",CS:"Zendesk",SE:"Salesforce",MKT:"HubSpot",OPS:"Excel (pivot tables)",GRC:"a risk framework like NIST",EN:"an LMS like Articulate",ENG:"Python"};
+
+const S1="What energizes you",S2="Your background",S3="Your constraints",S4="Your goals";
+const Q=[
+ {s:S1,t:"fit",q:"It's Tuesday afternoon. Which task sounds best?",o:[["Digging into a spreadsheet to figure out why sales dropped","DA3 OPS1"],["Getting a frustrated customer unstuck on a call","CS3 SE1"],["Sketching how a new app screen should look and flow","UX3 PM1"],["Getting five teams lined up to hit a launch date","TPM3 OPS1"],["Deciding which feature the team builds next","PM3 TPM1"],["Writing the story that gets people to try a product","MKT3 EN1"],["Building something that works from scratch, line by line","ENG3 DA1"]]},
+ {s:S1,t:"fit",q:"When friends come to you for help, it's usually for…",o:[["Explaining something confusing in plain English","EN3 CS1"],["Weighing their options and picking a direction","PM2 MKT1"],["Fixing a messy process or getting organized","OPS3 TPM1"],["Making something look good (a resume, an invite, a space)","UX3 MKT1"],["Talking them into (or out of) something","SE3 MKT1"],["Reading the fine print before they sign","GRC3 DA1"],["Fixing their phone or laptop","ENG3 CS1"]]},
+ {s:S1,t:"fit",q:"Which compliment would mean the most to you?",o:[["“You make every process run smoother.”","OPS3 TPM1"],["“Customers love working with you.”","CS3 SE1"],["“You could sell anything.”","SE3 MKT1"],["“Nothing falls through the cracks with you.”","TPM3 GRC1"],["“You made that so easy to understand.”","EN3 UX1"],["“You really get how people think.”","UX3 MKT1"],["“You can build anything.”","ENG3 DA1"]]},
+ {s:S1,t:"fit",q:"How do you feel about talking with customers or clients?",o:[["Love it. I get energy from people.","SE3 CS2"],["Fine sometimes, but most of my week should be internal","PM2 TPM2 OPS1"],["I'd rather understand them through research or data","UX2 DA2"],["I'd rather not. I do my best work heads-down.","ENG2 DA1 GRC1 EN1"]]},
+ {s:S1,t:"fit",q:"You're handed a project with no clear instructions. You…",o:[["Figure out what problem we're actually solving and pitch a direction","PM3 OPS1"],["Map every step, owner and deadline before anyone starts","TPM3 GRC1"],["Ask the people affected what they actually need","UX2 CS2"],["Pull the data to see what's really going on","DA3 OPS1"],["Write it all down so the next person isn't confused","EN3 TPM1"],["Ask for clear requirements so I can build it well","ENG2 GRC1"]]},
+ {s:S1,t:"fit",q:"Pick your ideal workday rhythm.",o:[["Lots of meetings, lots of people, lots of switching","TPM2 PM2 SE1"],["Mostly deep focus with a few check-ins","ENG2 DA2 EN1"],["A mix of creative work and collaboration","UX2 MKT2"],["Predictable and process-driven, with clear checklists","GRC2 OPS2"],["Out talking to customers and prospects","SE2 CS2"]]},
+ {s:S1,t:"fit",tb:1,q:"What kind of win feels best?",o:[["Closing a big deal","SE3 MKT1"],["Launching something people actually use","PM3 ENG1"],["A customer telling you “you saved us”","CS3 EN1"],["Finding an insight nobody else saw","DA3 UX1"],["A campaign taking off","MKT3 UX1"],["Catching a risk before it became a problem","GRC3 TPM1"],["Cutting a 3-day process down to 3 hours","OPS3 ENG1"]]},
+ {s:S1,t:"fit",q:"What would you happily read about on a Sunday?",o:[["Why people buy things and how brands grow","MKT3 SE1"],["Data and AI trends","DA2 ENG1"],["Scams, fraud and privacy","GRC3 DA1"],["Design and psychology","UX3 MKT1"],["How companies win and grow (strategy)","PM2 OPS1"],["How to teach or explain things better","EN3 CS1"],["How gadgets and software actually work","ENG2 SE1"],["People and relationships","CS3 UX1"]]},
+ {s:S2,t:"door",q:"Which best describes your current or most recent work?",o:[["Customer service, retail, hospitality or account management","CS3 OPS1 SE1"],["Sales or business development","SE3 CS2 MKT1"],["Teaching, training or coaching","EN3 CS2 UX1"],["Healthcare, social work or counseling","CS2 UX2 GRC1"],["Admin, operations, logistics or project coordination","OPS3 TPM2"],["Finance, accounting, banking, legal or insurance","GRC3 DA2 OPS1"],["Marketing, social media, content or creative","MKT3 UX2 EN1"],["Analyst, research or science","DA3 UX1 GRC1"],["Military or government","TPM2 GRC2 OPS1"],["Already in tech, in a non-technical role","","tech"],["Student or first job","","fresh"]]},
+ {s:S2,t:"ind",q:"Which industry have you spent the most time in?",o:[["Healthcare","health tech"],["Finance, banking or insurance","fintech"],["Education","edtech"],["Retail or e-commerce","e-commerce and marketplaces"],["Real estate or mortgage","proptech and mortgage tech"],["Government or military","govtech and defense tech"],["Hospitality or travel","travel tech"],["Other or none","","keep"]]},
+ {s:S2,t:"edu",fixed:1,q:"What's your highest level of education?",h:"This never lowers your score.",o:[["High school or GED"],["Some college or associate degree"],["Bootcamp or certificate"],["Bachelor's degree (any field)"],["Master's degree or higher"]]},
+ {s:S2,t:"tools",multi:1,q:"Which have you used at work?",h:"Pick all that apply.",o:[["Excel or Google Sheets beyond the basics (pivot tables, VLOOKUP)","DA1 OPS1"],["SQL or Python","DA2 ENG1"],["Salesforce, HubSpot or another CRM","CS1 SE1 OPS1"],["Jira, Asana or Monday","TPM1 PM1"],["Figma, Canva or Adobe","UX1 MKT1"],["Zendesk or another ticketing tool","CS2"],["None of these yet","","none"]]},
+ {s:S3,t:"code",fixed:1,q:"How do you feel about coding?",o:[["Hard no"],["Light technical work is fine (SQL, formulas, no-code tools)"],["I'd love to learn to code","ENG2 DA1 SE1"]]},
+ {s:S3,t:"time",fixed:1,q:"How soon do you need to land a new role?",o:[["ASAP (under 3 months)"],["3 to 6 months"],["6 to 12+ months. I can learn new skills first."]]},
+ {s:S3,t:"pay",fixed:1,q:"What's the lowest salary you could accept right now?",o:[["Under $60K"],["$60K to $90K"],["$90K to $120K"],["$120K+"]]},
+ {s:S4,t:"fit",tb:2,q:"In 5 years, you want to be…",o:[["Leading the strategy for a product","PM3"],["Running big, complex programs across many teams","TPM3"],["A respected expert in my craft","","craft"],["Making as much money as possible","SE2 PM1 ENG1"],["Working remotely, with flexibility and balance","DA1 EN1 CS1"],["Running my own business someday","MKT2 PM1 OPS1"],["Leading a team of people","CS1 OPS1 TPM1"]]},
+ {s:S4,t:"fit",q:"What matters most in your next role?",o:[["Money","SE1 ENG1"],["Impact","PM1 UX1"],["Creativity","UX1 MKT1"],["Stability","GRC1 OPS1"],["Learning and growth",""]]}
+];
+const pts=s=>(s||"").split(" ").filter(Boolean).map(x=>[x.replace(/\d+$/,""),+x.match(/\d+$/)[0]]);
+const prim=s=>{const p=pts(s);return p.length?p[0][0]:null};
+
+// shuffle order per question (flagged options stay last; fixed questions keep order)
+const order=Q.map(q=>{const idx=q.o.map((_,i)=>i);if(q.fixed)return idx;const fl=idx.filter(i=>q.o[i][2]),nf=idx.filter(i=>!q.o[i][2]);for(let i=nf.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[nf[i],nf[j]]=[nf[j],nf[i]]}return nf.concat(fl)});
+const A=Q.map(q=>q.multi?[]:null);
+let cur=0;
+const $=id=>document.getElementById(id);
+
+function show(){
+ const q=Q[cur];
+ $("secLbl").textContent=q.s;$("numLbl").textContent=`${cur+1} of ${Q.length}`;
+ $("bar").style.width=(cur/Q.length*100)+"%";
+ $("qText").textContent=q.q;$("qHint").textContent=q.h||"";$("qHint").classList.toggle("hidden",!q.h);
+ $("opts").innerHTML=order[cur].map(i=>{const on=q.multi?A[cur].includes(i):A[cur]===i;return `<button class="opt${on?" on":""}" data-i="${i}" aria-pressed="${on}">${q.o[i][0]}</button>`}).join("");
+ $("backBtn").style.visibility=cur?"visible":"hidden";
+ $("nextBtn").classList.toggle("hidden",!q.multi);
+ $("nextBtn").disabled=q.multi&&!A[cur].length;$("nextBtn").style.opacity=$("nextBtn").disabled?.5:1;
+}
+$("opts").addEventListener("click",e=>{
+ const b=e.target.closest(".opt");if(!b)return;const i=+b.dataset.i,q=Q[cur];
+ if(q.multi){let a=A[cur];if(q.o[i][2]==="none")a=a.includes(i)?[]:[i];else{a=a.filter(x=>q.o[x][2]!=="none");a=a.includes(i)?a.filter(x=>x!==i):a.concat(i)}A[cur]=a;show()}
+ else{A[cur]=i;show();setTimeout(next,220)}
+});
+function next(){if(cur<Q.length-1){cur++;show();$("quiz").scrollIntoView({block:"start",behavior:"smooth"})}else finish()}
+$("nextBtn").addEventListener("click",()=>{if(A[cur].length)next()});
+$("backBtn").addEventListener("click",()=>{if(cur>0){cur--;show()}});
+$("startBtn").addEventListener("click",start);
+function start(){document.body.classList.add("go");$("intro").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");cur=0;show();$("quiz").scrollIntoView({block:"start",behavior:"smooth"})}
+
+function score(){
+ const fit={},s1={},door={};KEYS.forEach(k=>{fit[k]=0;s1[k]=0;door[k]=0});
+ const st={tb1:null,tb2:null};
+ Q.forEach((q,qi)=>{
+  const a=A[qi];if(a===null)return;
+  if(q.t==="fit"){const o=q.o[a];pts(o[1]).forEach(([k,v])=>{fit[k]+=v;if(q.s===S1)s1[k]+=v});if(o[2]==="craft")st.craft=1;if(q.tb===1)st.tb1=prim(o[1]);if(q.tb===2)st.tb2=prim(o[1])}
+  else if(q.t==="door"){pts(q.o[a][1]).forEach(([k,v])=>door[k]+=v);st.bg=q.o[a][2]||null}
+  else if(q.t==="tools"){a.forEach(i=>pts(q.o[i][1]).forEach(([k,v])=>door[k]+=v));st.noTools=a.some(i=>q.o[i][2]==="none")}
+  else if(q.t==="code"){st.code=a;pts(q.o[a][1]).forEach(([k,v])=>fit[k]+=v)}
+  else st[q.t]=a;
+ });
+ if(st.craft){const c=["UX","DA","ENG","GRC","EN"].sort((x,y)=>s1[y]-s1[x])[0];fit[c]+=2;st.tb2=c}
+ let keys=KEYS.slice();if(st.code===0)keys=keys.filter(k=>k!=="ENG");
+ const val=k=>fit[k]+(k===st.tb1?.01:0)+(k===st.tb2?.001:0);
+ keys.sort((x,y)=>val(y)-val(x));
+ const top=keys.slice(0,3),f=top[0];
+ if(st.bg==="tech")door[f]+=3;
+ const sum=top.reduce((t,k)=>t+fit[k],0)||1;let pc=top.map(k=>Math.round(fit[k]/sum*100));pc[0]+=100-pc.reduce((a,b)=>a+b,0);
+ // entry door
+ let dr;const opts=DOORS[f];
+ if(door[f]>=3)dr={code:f,label:"Go direct",direct:true};
+ else{const best=opts.slice().sort((x,y)=>((door[y[0]]||0)-(door[x[0]]||0))||((fit[y[0]]||0)-(fit[x[0]]||0)))[0];
+  if(!(door[best[0]]>0)){const d=opts.find(o=>o[0]===f);dr=d?{code:f,label:"Go direct",direct:true}:{code:opts[0][0],label:opts[0][1]}}
+  else dr=best[0]===f?{code:f,label:"Go direct",direct:true}:{code:best[0],label:best[1]}}
+ // gaps
+ const gaps=[];
+ if(st.bg==="fresh")gaps.push(["Starting fresh","Build proof before you apply: an internship, an apprenticeship, or 2 to 3 portfolio projects that show you can do the "+R[f].r+" work."]);
+ if(st.pay!=null&&st.pay>ENTRY_TIER[f])gaps.push(["Pay gap","Your salary floor is above typical entry pay for this role. Look for a lateral move at your current level instead of restarting at junior level."]);
+ if(st.time===0&&!dr.direct)gaps.push(["Speed gap","You need a role soon, so aim at "+dr.label+" first. Those teams hire career changers faster, and "+R[f].r+" becomes your next move."]);
+ else if(!dr.direct)gaps.push(["Bridge gap","Start in "+dr.label+", get close to the "+R[f].r+" team, then make an internal move. It's often the fastest route in."]);
+ if(st.noTools)gaps.push(["Tools gap","Learn one tool this role uses every day: "+TOOL[f]+". One solid tool on your resume gets you past a lot of screeners."]);
+ const ind=Q.findIndex(q=>q.t==="ind"),edge=A[ind]!=null?Q[ind].o[A[ind]][1]:"";
+ return {f,top,pc,dr,gaps:gaps.slice(0,2),edge,edu:st.edu};
+}
+
+function finish(){
+ const r=score(),P=R[r.f];
+ $("bar").style.width="100%";
+ const linkBtn=(url,txt,cls)=>`<a class="btn ${cls||""}" href="${url}" target="_blank" rel="noopener">${txt}</a>`;
+ const ini=P.p.replace("The ","").slice(0,1);
+ $("result").innerHTML=`
+ <div class="card badge">
+  <div class="idc" aria-hidden="true"><div class="ph">${ini}</div><b>${P.p}</b><small>${P.r}</small></div>
+  <div>
+   <div class="kick">Your tech role</div>
+   <h2>You're ${P.p}</h2>
+   <div class="role">${P.r}</div>
+   <p>${P.d}</p>
+   <div>${r.top.map((k,i)=>`<div class="mrow"><span>${R[k].r}</span><span>${r.pc[i]}%</span><div class="mb"><i style="width:${r.pc[i]}%"></i></div></div>`).join("")}</div>
+  </div>
+ </div>
+ <div class="card sec">
+  <h3>Your entry door</h3>
+  <div class="door">${r.dr.direct?"Go direct: apply for "+P.r+" roles":r.dr.label}</div>
+  <p>${r.dr.direct?"Your background already lines up with this role. Lead with the experience you have and apply directly.":"Based on your background, this is the most realistic first role on the way to "+P.r+". I went from Technical Account Manager to Product Manager the same way."}</p>
+  ${r.edge?`<p><b>Your industry edge:</b> your experience counts double at ${r.edge} companies. Start your search there.</p>`:""}
+  ${r.edu!=null&&r.edu<=1?`<p><b>No degree? Still doable.</b> Lots of people land this role without one. Lead with your experience and real examples of your work.</p>`:""}
+ </div>
+ ${r.gaps.length?`<div class="card sec"><h3>What's in your way</h3>${r.gaps.map(g=>`<div class="gap"><b>${g[0]}</b>${g[1]}</div>`).join("")}</div>`:""}
+ <div class="card cta">
+  <h3>Turn your result into a real plan</h3>
+  <p>The quiz gives you a direction. If you want a plan built around your exact background, I can help.</p>
+  <div class="row">${linkBtn(LINKS.assessment,"The Tech Fit Assessment · $100")}</div>
+  <div class="row">${linkBtn(LINKS.roadmap,"The Career Pivot Roadmap · $150","ghost")}${linkBtn(LINKS.call,"Ask Tori: 30-min call · $39","ghost")}</div>
+ </div>
+ <div class="card sec">
+  <h3>Share your result</h3>
+  <p>Screenshot your badge and tag <b>@victoriajenx</b> on TikTok.</p>
+  <div class="share"><button class="btn ghost" id="copyBtn">Copy my result</button><button class="btn ghost" id="retake">Retake the quiz</button><span class="note" id="copied"></span></div>
+ </div>`;
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("result").scrollIntoView({block:"start",behavior:"smooth"});
+ $("retake").addEventListener("click",()=>{Q.forEach((q,i)=>A[i]=q.multi?[]:null);start()});
+ $("copyBtn").addEventListener("click",async()=>{const t=`I'm ${P.p}: ${P.r} (${r.pc[0]}% match). Find your tech role with @victoriajenx's quiz.`;try{await navigator.clipboard.writeText(t);$("copied").textContent="Copied!"}catch(e){$("copied").textContent=t}});
+}
+}
+</script>
+</body>
+</html>
